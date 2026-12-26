@@ -148,6 +148,7 @@ export default function CampusHero() {
   const travel = (slug) => {
     play(true);
     world.current?.goTo(slug);
+    section.current?.scrollIntoView({ behavior: prefersStill() ? "auto" : "smooth", block: "start" });
   };
 
   useEffect(() => {
