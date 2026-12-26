@@ -1,25 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { homeStats, institute } from "../data";
 import { courts } from "../arena/courts";
-import { prefersStill } from "../motion";
+import { prefersStill, useSeen } from "../motion";
 import Icon from "./Icon";
-import Scoreboard from "./Scoreboard";
 
 const SPORTS = ["football", "basketball", "cricket", "tennis", "volleyball"];
 
-// Breaks the headline into short lines so the big type never wraps mid-phrase.
-function headlineLines(text) {
-  const lines = [];
-  text.split(" ").forEach((word) => {
-    const line = lines[lines.length - 1];
-    if (line && `${line} ${word}`.length <= 13) lines[lines.length - 1] = `${line} ${word}`;
-    else lines.push(word);
-  });
-  return lines;
-}
-
-export default function Hero() {
+// The bouncing ball that changes sport. Loads only once it is scrolled to.
+export default function BallArena() {
+  const [box, seen] = useSeen(0.05);
   const canvas = useRef(null);
   const title = useRef(null);
   const arena = useRef(null);
@@ -30,6 +19,7 @@ export default function Hero() {
   const [still] = useState(prefersStill);
 
   useEffect(() => {
+    if (!seen) return undefined;
     let gone = false;
     import("../arena/scene.js")
       .then(({ createArena }) => {
@@ -60,7 +50,7 @@ export default function Hero() {
       arena.current?.dispose();
       arena.current = null;
     };
-  }, [still]);
+  }, [still, seen]);
 
   const down = (e) => {
     drag.current = { x: e.clientX, y: e.clientY, moved: 0 };
@@ -82,8 +72,7 @@ export default function Hero() {
   };
 
   return (
-    <>
-      <section className="arena">
+      <section ref={box} className="arena arena-short">
         <canvas
           ref={canvas}
           className="arena-canvas"
@@ -98,16 +87,14 @@ export default function Hero() {
         <div className="arena-shade" />
 
         <div className="pointer-events-none mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pb-6 pt-10 sm:px-6 md:justify-center lg:px-8">
-          <h1 ref={title} className="arena-title">
-            {headlineLines(institute.hero?.headline || "Building Excellence Through Sport").map(
-              (line) => (
-                <span key={line}>{line} </span>
-              ),
-            )}
-          </h1>
+          <h2 ref={title} className="arena-title">
+            <span>Represent the </span>
+            <span>spirit of </span>
+            <span>Planet-I</span>
+          </h2>
 
           <p className="mt-5 max-w-md text-base text-white/85 sm:text-lg">
-            {institute.hero?.subheading}
+            Pick a sport, find its league, and turn up on match day.
           </p>
 
           <div className="pointer-events-auto mt-6 flex w-fit flex-wrap gap-3">
@@ -115,13 +102,13 @@ export default function Hero() {
               to="/events"
               className="rounded-md bg-gold px-6 py-3 font-bold text-brand-700 transition hover:brightness-110 active:scale-95"
             >
-              See the events
+              Explore events
             </Link>
             <Link
-              to="/sports"
+              to="/gallery"
               className="rounded-md bg-night/50 px-6 py-3 font-bold text-white ring-1 ring-white/50 transition hover:bg-white hover:text-brand active:scale-95"
             >
-              Find your sport
+              View the gallery
             </Link>
           </div>
         </div>
@@ -167,8 +154,5 @@ export default function Hero() {
           </div>
         )}
       </section>
-
-      <Scoreboard items={homeStats} />
-    </>
   );
 }

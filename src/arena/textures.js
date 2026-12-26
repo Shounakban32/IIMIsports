@@ -157,15 +157,16 @@ export function ballTextures(sport) {
   return { map: textures[0], bumpMap: textures[1] };
 }
 
-export function courtTexture(sport) {
+export function courtTexture(sport, width = 1536) {
   const court = courtFor(sport);
   const canvas = document.createElement("canvas");
-  canvas.width = 1536;
-  canvas.height = 1024;
+  const height = (width * 2) / 3;
+  canvas.width = width;
+  canvas.height = height;
   const ctx = canvas.getContext("2d");
   ctx.fillStyle = court.around;
-  ctx.fillRect(0, 0, 1536, 1024);
-  ctx.scale(1536 / 300, 1024 / 200);
+  ctx.fillRect(0, 0, width, height);
+  ctx.scale(width / 300, height / 200);
   ctx.fillStyle = court.floor;
   ctx.fill(new Path2D(court.lines[0]));
 
@@ -175,6 +176,12 @@ export function courtTexture(sport) {
   ctx.fillStyle = "rgba(255,255,255,0.055)";
   const step = sport === "basketball" ? 5 : 22;
   for (let x = 0; x < 300; x += step * 2) ctx.fillRect(x, 0, step, 200);
+  if (sport === "chess") {
+    ctx.fillStyle = "#c9d3ec";
+    for (let i = 0; i < 64; i += 1) {
+      if ((i + Math.floor(i / 8)) % 2) ctx.fillRect(70 + (i % 8) * 20, 20 + Math.floor(i / 8) * 20, 20, 20);
+    }
+  }
   ctx.restore();
 
   ctx.strokeStyle = "#f3f6ff";

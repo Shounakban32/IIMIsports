@@ -396,3 +396,184 @@ dialog.winner[open] {
     transition: none;
   }
 }
+
+/* ---------- walkable campus ---------- */
+.arena-short {
+  min-height: 560px;
+}
+
+.campus {
+  background: #0a1740;
+  min-height: max(560px, calc(100svh - 7.5rem));
+  scroll-margin-top: 5rem;
+}
+
+.campus.is-walking {
+  min-height: max(560px, calc(100svh - 5rem));
+}
+
+.campus .arena-canvas {
+  cursor: pointer;
+}
+
+.campus .arena-shade {
+  transition: opacity 700ms ease;
+}
+
+.campus.is-walking .arena-shade {
+  opacity: 0;
+}
+
+.campus-intro {
+  pointer-events: none;
+  width: 100%;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 2.5rem 1rem 1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  transition: opacity 400ms ease, transform 500ms ease, visibility 500ms;
+}
+
+.is-walking .campus-intro {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-60px);
+}
+
+.campus-top {
+  position: absolute;
+  inset: 1rem 1rem auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.campus-card {
+  position: absolute;
+  right: 1rem;
+  top: 4.25rem;
+  width: min(22rem, calc(100% - 2rem));
+  padding: 1.25rem;
+  border-radius: 6px 6px 28px 6px;
+  background: rgb(5 13 40 / 0.88);
+  border-top: 4px solid var(--color-gold);
+  animation: card-in 420ms cubic-bezier(0.2, 1.1, 0.4, 1);
+}
+
+@keyframes card-in {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+}
+
+.campus-bar {
+  width: 100%;
+  max-width: 80rem;
+  margin: auto auto 0;
+  padding: 0 1rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.campus-keys,
+.campus-touch {
+  display: none;
+}
+
+.joystick {
+  width: 7rem;
+  height: 7rem;
+  border-radius: 50%;
+  background: rgb(5 13 40 / 0.55);
+  border: 2px solid rgb(255 255 255 / 0.5);
+  display: grid;
+  place-items: center;
+  touch-action: none;
+}
+
+.joystick i {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--color-gold);
+}
+
+.jump-button {
+  width: 4.75rem;
+  height: 4.75rem;
+  border-radius: 50%;
+  background: rgb(5 13 40 / 0.65);
+  border: 2px solid var(--color-gold);
+  font-weight: 700;
+}
+
+.jump-button:active {
+  background: var(--color-gold);
+  color: #071a52;
+}
+
+@media (pointer: coarse) {
+  .campus-touch {
+    display: flex;
+    position: absolute;
+    inset: auto 1.25rem 4.75rem;
+    justify-content: space-between;
+    align-items: flex-end;
+    pointer-events: none;
+  }
+
+  .campus-touch > * {
+    pointer-events: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .campus-card {
+    top: 3.75rem;
+    padding: 0.85rem 1rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .campus-intro,
+  .campus-bar {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .campus-intro {
+    justify-content: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .campus-intro,
+  .campus-bar {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1280px) and (pointer: fine) {
+  .campus-keys {
+    display: block;
+    margin-left: auto;
+    flex-shrink: 0;
+    font-size: 0.8rem;
+    color: rgb(255 255 255 / 0.85);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .campus-card {
+    animation: none;
+  }
+
+  .campus-intro {
+    transition: none;
+  }
+}
