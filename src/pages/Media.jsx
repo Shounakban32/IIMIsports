@@ -15,7 +15,7 @@ function YouTubeCard({ item }) {
   if (!item.id) {
     return (
       <div className="surface p-6">
-        <p className="font-display text-xl font-extrabold uppercase tracking-tight text-ink dark:text-white">
+        <p className="font-display text-xl font-extrabold text-ink dark:text-white">
           {item.title}
         </p>
         <p className="mt-3 text-sm text-gray-600 dark:text-slate-300">
@@ -54,7 +54,7 @@ function ReelCard({ item }) {
   if (!item.url) {
     return (
       <div className="surface p-6">
-        <p className="font-display text-xl font-extrabold uppercase tracking-tight text-ink dark:text-white">
+        <p className="font-display text-xl font-extrabold text-ink dark:text-white">
           {item.title}
         </p>
         <p className="mt-3 text-sm text-gray-600 dark:text-slate-300">
@@ -126,7 +126,7 @@ export default function Media() {
             <>
               <SectionTitle
                 title="Gallery Preview"
-                accent="gold"
+               
                 to="/gallery"
                 linkText="Open full gallery"
               />
@@ -136,7 +136,7 @@ export default function Media() {
 
           {activeTab === "videos" && (
             <>
-              <SectionTitle title="YouTube Embeds" accent="pink" />
+              <SectionTitle title="YouTube Embeds" />
               <div className="grid gap-6 md:grid-cols-2">
                 {videos.map((item) => (
                   <YouTubeCard key={item.key} item={item} />
@@ -147,7 +147,7 @@ export default function Media() {
 
           {activeTab === "reels" && (
             <>
-              <SectionTitle title="Instagram Reels" accent="magenta" />
+              <SectionTitle title="Instagram Reels" />
               <div className="grid gap-6 sm:grid-cols-2">
                 {reels.map((item) => (
                   <ReelCard key={item.key} item={item} />
@@ -158,7 +158,7 @@ export default function Media() {
 
           {activeTab === "highlights" && (
             <>
-              <SectionTitle title="Highlight Stories" accent="teal" />
+              <SectionTitle title="Highlight Stories" />
               <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
                 {highlights.map((item) => (
                   <article
@@ -179,7 +179,7 @@ export default function Media() {
                       <p className="text-xs font-bold uppercase tracking-wide text-brand dark:text-gold">
                         {item.date}
                       </p>
-                      <h3 className="mt-2 font-display text-xl font-extrabold uppercase tracking-tight text-ink dark:text-white">
+                      <h3 className="mt-2 font-display text-xl font-extrabold text-ink dark:text-white">
                         {item.title}
                       </h3>
                       <p className="mt-3 text-sm text-gray-600 dark:text-slate-300">
@@ -194,7 +194,7 @@ export default function Media() {
         </div>
 
         <div className="mt-12 rounded-2xl bg-brand-gradient p-6 text-white sm:p-8">
-          <p className="font-display text-2xl font-extrabold uppercase tracking-tight">
+          <p className="font-display text-2xl font-extrabold">
             Media updates are data-driven
           </p>
           <p className="mt-3 max-w-3xl text-sm text-white/75">

@@ -33,8 +33,7 @@ export default function Carousel() {
   return (
     <section className="py-6">
       <div className="mb-4 flex items-end justify-between">
-        <h2 className="flex items-center gap-3 text-2xl font-extrabold uppercase tracking-tight text-ink sm:text-3xl dark:text-white">
-          <span className="inline-block h-7 w-1.5 rounded-full bg-gold" />
+        <h2 className="flex items-center gap-3 text-3xl font-extrabold text-ink sm:text-4xl dark:text-white">
           Featured
         </h2>
 
@@ -88,7 +87,7 @@ export default function Carousel() {
                   {s.tag}
                 </span>
 
-                <h3 className="mt-2 line-clamp-2 max-w-2xl text-base font-extrabold uppercase leading-tight text-white sm:mt-3 sm:text-2xl lg:text-3xl">
+                <h3 className="mt-2 line-clamp-2 max-w-2xl text-base font-extrabold leading-tight text-white sm:mt-3 sm:text-2xl lg:text-3xl">
                   {s.title}
                 </h3>
 

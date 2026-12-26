@@ -70,7 +70,7 @@ export default function CaseStudies() {
               </div>
 
               <div className="flex flex-1 flex-col p-5">
-                <h3 className="font-display text-lg font-extrabold uppercase leading-snug tracking-tight text-ink dark:text-white">
+                <h3 className="font-display text-lg font-extrabold leading-snug text-ink dark:text-white">
                   {item.title}
                 </h3>
 

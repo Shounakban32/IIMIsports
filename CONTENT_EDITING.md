@@ -83,3 +83,26 @@ To make commits publish automatically:
 1. Push this repo to GitHub.
 2. Go to **Settings → Pages** and set **Source = GitHub Actions**.
 3. That's it — the workflow in `.github/workflows/deploy.yml` does the rest on every push.
+
+
+---
+
+## New sections: where each one lives
+
+Content now sits in small files inside `src/data/`. Until a gap is filled, the page shows "to be added".
+
+| File | What to fill in | Example entry |
+|---|---|---|
+| `sports.json` | Captains and history for each sport | `"captains": [{ "name": "...", "team": "Men", "photo": "/photos/committee/x.jpg" }]`, `"history": [{ "year": 2025, "text": "..." }]` |
+| `leagues.json` → `clubs` | Current and retired players | `"players": [{ "name": "...", "sport": "Football" }]`, same shape for `retired` |
+| `leagues.json` → `history` | Past winners with photos | `{ "sport": "Football Men", "season": "2024-25", "winner": "...", "photo": "/photos/events/x.jpg" }` |
+| `committee.json` → `members` | Batch and team of each member | `"batch": "current"` or `"graduated"`, `"team": "ST"` or `"JT"` |
+| `committee.json` → `batches` | More batches | `{ "id": "2024-26", "label": "Batch of 2024-26" }`, then use that `id` as a member's `batch` |
+| `sponsors.json` → `items` | Sponsors | `{ "name": "...", "logo": "/photos/sponsors/x.png", "url": "https://..." }` |
+| `otherEvents.json` → `events` | ARB and similar events, rulebooks | `{ "name": "ARB", "about": "...", "rulebook": "/rulebooks/arb.pdf" }` |
+| `otherEvents.json` → `collabs` | Events run with other clubs | Put a real logo path in `"logo"` to replace the drawn icon |
+| `institute.json` → `secretary` | Name, phone, email | Shown in the footer, side bar and Contact page |
+| `institute.json` → `socials` | Social links | Paste a link into `"url"` and its icon appears |
+
+Put rulebook PDFs in `public/rulebooks/` and photos in `public/photos/`.
+`sport` in `leagues.json` → `history` must match a champion's `sport` exactly.

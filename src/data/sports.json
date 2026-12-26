@@ -1,0 +1,76 @@
+{
+  "items": [
+    {
+      "slug": "football",
+      "name": "Football",
+      "captains": [],
+      "history": []
+    },
+    {
+      "slug": "cricket",
+      "name": "Cricket",
+      "captains": [],
+      "history": []
+    },
+    {
+      "slug": "basketball",
+      "name": "Basketball",
+      "captains": [],
+      "history": []
+    },
+    {
+      "slug": "volleyball",
+      "name": "Volleyball",
+      "captains": [],
+      "history": []
+    },
+    {
+      "slug": "throwball",
+      "name": "Throwball",
+      "captains": [],
+      "history": []
+    },
+    {
+      "slug": "badminton",
+      "name": "Badminton",
+      "captains": [],
+      "history": []
+    },
+    {
+      "slug": "table-tennis",
+      "name": "Table Tennis",
+      "captains": [],
+      "history": []
+    },
+    {
+      "slug": "tennis",
+      "name": "Tennis",
+      "captains": [],
+      "history": []
+    },
+    {
+      "slug": "swimming",
+      "name": "Swimming",
+      "captains": [],
+      "history": []
+    },
+    {
+      "slug": "chess",
+      "name": "Chess",
+      "captains": [],
+      "history": []
+    },
+    {
+      "slug": "frisbee",
+      "name": "Frisbee",
+      "captains": [],
+      "history": []
+    },
+    {
+      "slug": "snooker",
+      "name": "Snooker",
+      "captains": [],
+      "history": []
+    }
+  ]
+}

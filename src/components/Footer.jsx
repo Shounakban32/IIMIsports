@@ -2,18 +2,20 @@ import { Link } from "react-router-dom";
 import { footerLinks, institute } from "../data";
 import Logo from "./Logo";
 import Icon from "./Icon";
+import SecretaryContact from "./SecretaryContact";
+import SocialLinks from "./SocialLinks";
 
 export default function Footer() {
   return (
-    <footer className="bg-brand text-white">
+    <footer className="bg-[#050d28] text-white">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-[1.35fr_0.75fr_1fr]">
+        <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-3">
               <Logo className="h-16 w-auto rounded-md" alt="" />
 
               <div>
-                <p className="font-display text-xl font-extrabold uppercase leading-none tracking-wide">
+                <p className="font-display text-xl font-extrabold leading-none">
                   IIM Indore Sports Committee
                 </p>
                 <p className="mt-2 text-sm text-gold">
@@ -27,14 +29,16 @@ export default function Footer() {
               belief in holistic management by building leadership, resilience,
               teamwork, and community through competition.
             </p>
+
+            <SocialLinks className="mt-6" />
           </div>
 
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wide text-gold">
+            <h3 className="text-lg font-extrabold text-gold">
               Quick Links
             </h3>
 
-            <ul className="mt-4 space-y-2">
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2">
               {footerLinks.map((item) => (
                 <li key={item.href}>
                   <Link
@@ -49,7 +53,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wide text-gold">
+            <h3 className="text-lg font-extrabold text-gold">
               Reach Us
             </h3>
 
@@ -62,25 +66,19 @@ export default function Footer() {
                 {institute.email}
               </a>
 
-              <a
-                href={institute.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 transition hover:text-white"
-              >
-                <Icon name="instagram" className="h-4 w-4 shrink-0" />
-                {institute.instagramHandle}
-              </a>
-
               <p className="flex gap-2">
                 <Icon name="pin" className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>{institute.address}</span>
               </p>
+
+              <div className="border-t border-white/20 pt-3">
+                <SecretaryContact />
+              </div>
             </div>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/75 sm:flex-row sm:items-center sm:justify-between">
           <p>
             Copyright {new Date().getFullYear()} Indian Institute of Management
             Indore Sports Committee

@@ -7,6 +7,10 @@ import facilitiesData from "./data/facilities.json";
 import mediaData from "./data/media.json";
 import committeeData from "./data/committee.json";
 import caseStudiesData from "./data/caseStudies.json";
+import sportsData from "./data/sports.json";
+import sponsorsData from "./data/sponsors.json";
+import otherEventsData from "./data/otherEvents.json";
+import { courtFor } from "./arena/courts";
 
 const PUBLIC_ASSET_MODULES = import.meta.glob(
   "../public/**/*.{png,jpg,jpeg,webp,avif,svg,PNG,JPG,JPEG,WEBP,AVIF,SVG}",
@@ -81,64 +85,53 @@ function escapeXml(value) {
     .replace(/'/g, "&apos;");
 }
 
+// Stand-in artwork until a real photo is uploaded: a jersey for people, a
+// court drawing for everything else.
 function placeholderFor(item, width = 1200, height = 800) {
-  const title =
-    item?.placeholderTitle ||
-    item?.title ||
-    item?.name ||
-    item?.caption ||
-    item?.winner ||
-    item?.label ||
-    "IIM Indore Sports";
-  const subtitle =
-    item?.placeholderSubtitle ||
-    item?.categoryLabel ||
-    item?.category ||
-    item?.tag ||
-    instituteData.motto;
-  const [start, mid, end] =
+  const [start, mid] =
     COLOR_BY_THEME[item?.placeholderTheme || item?.color || "brand"] ||
     COLOR_BY_THEME.brand;
+  const person = Boolean(item?.role);
+  const name = String(item?.title || item?.name || item?.caption || item?.sport || "");
+  const unit = Math.min(width, height);
 
-  const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
-      <defs>
-        <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="${start}" />
-          <stop offset="55%" stop-color="${mid}" />
-          <stop offset="100%" stop-color="${end}" />
-        </linearGradient>
-      </defs>
-      <rect width="${width}" height="${height}" rx="${Math.round(
-    Math.min(width, height) * 0.06,
-  )}" fill="url(#g)" />
-      <circle cx="${Math.round(width * 0.85)}" cy="${Math.round(
-    height * 0.18,
-  )}" r="${Math.round(Math.min(width, height) * 0.16)}" fill="rgba(255,255,255,0.08)" />
-      <circle cx="${Math.round(width * 0.14)}" cy="${Math.round(
-    height * 0.82,
-  )}" r="${Math.round(Math.min(width, height) * 0.13)}" fill="rgba(255,255,255,0.08)" />
-      <text x="${Math.round(width * 0.08)}" y="${Math.round(
-    height * 0.2,
-  )}" fill="rgba(255,255,255,0.8)" font-size="${Math.round(
-    Math.max(width, height) * 0.03,
-  )}" font-family="Barlow, Arial, sans-serif" font-weight="700" letter-spacing="3">IIM INDORE SPORTS</text>
-      <text x="${Math.round(width * 0.08)}" y="${Math.round(
-    height * 0.58,
-  )}" fill="#ffffff" font-size="${Math.round(
-    Math.max(width, height) * 0.08,
-  )}" font-family="Barlow Condensed, Arial, sans-serif" font-weight="800">${escapeXml(
-    title,
-  )}</text>
-      <text x="${Math.round(width * 0.08)}" y="${Math.round(
-    height * 0.7,
-  )}" fill="rgba(255,255,255,0.84)" font-size="${Math.round(
-    Math.max(width, height) * 0.035,
-  )}" font-family="Barlow, Arial, sans-serif">${escapeXml(subtitle)}</text>
-    </svg>
-  `;
+  const art = person
+    ? `<path transform="translate(${width / 2} ${height * 0.55}) scale(${unit / 200})"
+         d="M-28-62L-74-40-92 8-62 20-54 4V92H54V4L62 20 92 8 74-40 28-62C18-44-18-44-28-62Z"
+         fill="#f3f6ff" fill-opacity=".1" stroke="#f3f6ff" stroke-opacity=".7" stroke-width="2.5" stroke-linejoin="round" />
+       <text x="${width / 2}" y="${height * 0.55 + unit * 0.2}" text-anchor="middle" fill="#f5b301"
+         font-size="${unit * 0.42}" font-family="Arial, sans-serif" font-weight="900">${escapeXml(
+           name.charAt(0).toUpperCase(),
+         )}</text>`
+    : `<g transform="translate(${width * 0.5} ${height * 0.5}) rotate(-14) scale(${
+        width / 235
+      }) translate(-128 -100)" fill="none" stroke="#f3f6ff" stroke-opacity=".5" stroke-width="1.3">
+         ${courtFor(surfaceFor(name))
+           .lines.map((d) => `<path d="${d}" />`)
+           .join("")}
+       </g>`;
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
+      <rect width="${width}" height="${height}" fill="${start}" />
+      <path d="M0 0H${width * 0.62}L${width * 0.3} ${height}H0Z" fill="${mid}" fill-opacity=".55" />
+      ${art}
+    </svg>`;
 
   return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+}
+
+// Picks the playing surface that best suits a title.
+export function surfaceFor(value) {
+  const text = String(value ?? "").toLowerCase();
+  const direct = (sportsData.items ?? []).filter((s) => text.includes(s.name.toLowerCase()));
+  if (direct.length) return direct.sort((a, b) => b.name.length - a.name.length)[0].slug;
+  if (/director|women/.test(text)) return "basketball";
+  if (/section|league/.test(text)) return "swimming";
+  if (/panchathlon|europe/.test(text)) return "volleyball";
+  if (/footprint|alumni|footstep/.test(text)) return "tennis";
+  if (/pool|swim/.test(text)) return "swimming";
+  if (/gym|court|indoor|complex/.test(text)) return "badminton";
+  return "football";
 }
 
 export function imageOf(item, width = 1200, height = 800) {
@@ -379,15 +372,50 @@ export const facilities = withIds(facilitiesData.items, (facility, index) => ({
 export const facilityOverview = facilitiesData.overviewParagraphs ?? [];
 export const facilityStoryBullets = facilitiesData.storyBullets ?? [];
 
+const sportOf = (label) =>
+  (sportsData.items ?? []).find((s) => String(label).startsWith(s.name)) || null;
+
 export const leagues = {
   ...leaguesData,
   champions: withIds(leaguesData.champions, (item, index) => ({
     id: index + 1,
     ...item,
-    image: `/photos/events/leagues-${slugify(item.sport)}.jpg`,
-    placeholderTheme: index % 3 === 0 ? "gold" : index % 3 === 1 ? "brand" : "magenta",
+    slug: slugify(item.sport),
+    court: sportOf(item.sport)?.slug || "football",
+    image: item.image || `/photos/events/leagues-${slugify(item.sport)}.jpg`,
+    placeholderTheme: "brand",
+    past: (leaguesData.history ?? []).filter((h) => h.sport === item.sport),
   })),
 };
+
+export const clubs = withIds(leaguesData.clubs, (club) => ({
+  about: "",
+  players: [],
+  retired: [],
+  ...club,
+  slug: slugify(club.name),
+  titles: leagues.champions.filter((c) => c.winner === club.name).map((c) => c.sport),
+})).sort((a, b) => b.titles.length - a.titles.length);
+
+export const sports = withIds(sportsData.items, (sport) => ({
+  captains: [],
+  history: [],
+  ...sport,
+  champions: leagues.champions.filter((c) => c.court === sport.slug),
+}));
+
+export const sponsors = sponsorsData.items ?? [];
+export const sponsorIntro = sponsorsData.intro || "";
+export const otherEvents = otherEventsData.events ?? [];
+export const collabs = otherEventsData.collabs ?? [];
+export const socials = (instituteData.socials ?? []).filter((s) => s.url);
+export const secretary = instituteData.secretary ?? {};
+
+export function assetUrl(path) {
+  const value = String(path ?? "").trim();
+  if (!value || /^https?:/i.test(value)) return value;
+  return `${import.meta.env.BASE_URL}${value.replace(/^\.?\/?(public\/)?/, "")}`;
+}
 
 export const sectionWars = {
   ...sectionWarsData,
@@ -446,6 +474,8 @@ export const committeeMembers = withIds(
     placeholderTheme: index % 2 === 0 ? "brand" : "magenta",
   }),
 );
+export const committeeBatches = committeeData.batches ?? [];
+export const committeeTeams = committeeData.teams ?? [];
 export const committeeIntro = committeeData.intro || "";
 export const committeeStructure = committeeData.structure || [];
 
@@ -475,6 +505,14 @@ export const aboutMenuLinks = [
   {
     label: "Facilities",
     to: "/facilities",
+  },
+  {
+    label: "Committee",
+    to: "/committee",
+  },
+  {
+    label: "Sponsors",
+    to: "/sponsors",
   },
   {
     label: "Contact",
@@ -519,6 +557,10 @@ export const eventMenuLinks = [
     label: "Section Wars",
     to: "/section-wars",
   },
+  {
+    label: "Other events",
+    to: "/other-events",
+  },
 ];
 
 export const mediaMenuLinks = [
@@ -543,15 +585,20 @@ export const navTree = [
     matchPaths: ["/"],
   },
   {
+    label: "Sports",
+    to: "/sports",
+    matchPaths: ["/sports"],
+  },
+  {
     label: "About",
     to: "/about",
-    matchPaths: ["/about", "/facilities", "/contact", "/committee"],
+    matchPaths: ["/about", "/facilities", "/contact", "/committee", "/sponsors"],
     children: aboutMenuLinks,
   },
   {
     label: "Events",
     to: "/events",
-    matchPaths: ["/events", "/leagues", "/section-wars"],
+    matchPaths: ["/events", "/leagues", "/section-wars", "/other-events"],
     children: eventMenuLinks,
   },
   {
@@ -576,6 +623,9 @@ export const navLinks = navTree.map(({ label, to }) => ({ label, to }));
 
 const routeMeta = {
   "/": { label: "Home" },
+  "/sports": { label: "Sports", parent: "/" },
+  "/sponsors": { label: "Sponsors", parent: "/about" },
+  "/other-events": { label: "Other events", parent: "/events" },
   "/about": { label: "About", parent: "/" },
   "/committee": { label: "Committee", parent: "/about" },
   "/contact": { label: "Contact", parent: "/about" },

@@ -1,5 +1,5 @@
 import { Routes, Route, useLocation } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import TopBar from "./components/TopBar";
 import Header from "./components/Header";
@@ -7,6 +7,8 @@ import Footer from "./components/Footer";
 import PwaPrompt from "./components/PwaPrompt";
 import ScrollProgress from "./components/ScrollProgress";
 import Icon from "./components/Icon";
+import LaneWipe from "./components/LaneWipe";
+import { prefersStill } from "./motion";
 
 import Home from "./pages/Home";
 import About from "./pages/About";
@@ -21,17 +23,51 @@ import Facilities from "./pages/Facilities";
 import CaseStudies from "./pages/CaseStudies";
 import Committee from "./pages/Committee";
 import Contact from "./pages/Contact";
+import Sports from "./pages/Sports";
+import Sponsors from "./pages/Sponsors";
+import OtherEvents from "./pages/OtherEvents";
 import NotFound from "./pages/NotFound";
 
-// Reset scroll position on every route change.
-function ScrollToTop() {
-  const { pathname } = useLocation();
+// Holds the old page on screen until the track lanes have covered it, then
+// swaps in the new one. Changes within a page (tabs, filters) skip the wipe.
+function useLaneWipe() {
+  const location = useLocation();
+  const [shown, setShown] = useState(location);
+  const [phase, setPhase] = useState("");
+  const latest = useRef(location);
+  const samePage = location.pathname === shown.pathname;
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    latest.current = location;
+  }, [location]);
 
-  return null;
+  useEffect(() => {
+    if (samePage) return undefined;
+    const swap = () => {
+      setShown(latest.current);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    };
+    const still = prefersStill();
+    const start = window.setTimeout(() => (still ? swap() : setPhase("in")), 0);
+    const cover = still
+      ? 0
+      : window.setTimeout(() => {
+          swap();
+          setPhase("out");
+        }, 440);
+    return () => {
+      window.clearTimeout(start);
+      window.clearTimeout(cover);
+    };
+  }, [samePage, location.pathname]);
+
+  useEffect(() => {
+    if (phase !== "out") return undefined;
+    const done = window.setTimeout(() => setPhase(""), 500);
+    return () => window.clearTimeout(done);
+  }, [phase]);
+
+  return [samePage ? location : shown, phase];
 }
 
 // Floating "back to top" button — appears once the user scrolls down.
@@ -63,15 +99,16 @@ function BackToTop() {
 }
 
 export default function App() {
+  const [page, phase] = useLaneWipe();
+
   return (
     <div className="flex min-h-dvh flex-col bg-white dark:bg-night">
       <ScrollProgress />
-      <ScrollToTop />
       <TopBar />
       <Header />
 
       <div className="flex-1">
-        <Routes>
+        <Routes location={page}>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/events" element={<Events />} />
@@ -85,6 +122,9 @@ export default function App() {
           <Route path="/case-studies" element={<CaseStudies />} />
           <Route path="/committee" element={<Committee />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/sports" element={<Sports />} />
+          <Route path="/sponsors" element={<Sponsors />} />
+          <Route path="/other-events" element={<OtherEvents />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
@@ -92,6 +132,7 @@ export default function App() {
       <Footer />
       <BackToTop />
       <PwaPrompt />
+      <LaneWipe phase={phase} />
     </div>
   );
 }

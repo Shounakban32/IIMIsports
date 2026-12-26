@@ -21,7 +21,7 @@ export default function Accordion({ items = [] }) {
               aria-expanded={expanded}
             >
               <div>
-                <h3 className="font-display text-lg font-extrabold uppercase tracking-tight text-ink dark:text-white">
+                <h3 className="font-display text-lg font-extrabold text-ink dark:text-white">
                   {item.title}
                 </h3>
 

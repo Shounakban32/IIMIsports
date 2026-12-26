@@ -1,0 +1,398 @@
+/* Motion and type for the floodlit arena theme. */
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    font-stretch: 88%;
+    letter-spacing: -0.012em;
+  }
+
+  h1 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+}
+
+/* ---------- hero ---------- */
+.arena {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: max(560px, calc(100svh - 7.5rem));
+  background: #050d28;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.arena-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.arena-canvas:active {
+  cursor: grabbing;
+}
+
+.arena-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgb(5 13 40 / 0.86) 0%, rgb(5 13 40 / 0.5) 38%, transparent 60%);
+}
+
+.arena-title {
+  font-size: clamp(2.6rem, 6.6vw, 6.4rem);
+  font-weight: 850;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  transform-origin: left bottom;
+  pointer-events: none;
+}
+
+.arena-title span {
+  display: block;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .arena {
+    min-height: max(560px, calc(100svh - 7.5rem));
+  }
+
+  .arena-shade {
+    background: linear-gradient(180deg, rgb(5 13 40 / 0.85) 0%, rgb(5 13 40 / 0.45) 46%, transparent 62%);
+  }
+
+  .arena-title {
+    font-size: clamp(2.3rem, 11.4vw, 4.4rem);
+  }
+}
+
+/* ---------- scoreboard ---------- */
+.flap {
+  display: inline-block;
+  position: relative;
+  min-width: 0.78em;
+  padding: 0.08em 0.06em;
+  margin-right: 0.05em;
+  border-radius: 0.07em;
+  background: linear-gradient(#17244f 0 49%, #050a1c 49% 51%, #101a3d 51%);
+  color: var(--color-gold);
+  text-align: center;
+  line-height: 1;
+}
+
+.flap.is-turning {
+  animation: flap 90ms linear infinite;
+}
+
+@keyframes flap {
+  from {
+    transform: perspective(4em) rotateX(-50deg);
+  }
+  to {
+    transform: perspective(4em) rotateX(0);
+  }
+}
+
+/* ---------- lane wipe between pages ---------- */
+.lanes {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.lanes.is-in,
+.lanes.is-out {
+  visibility: visible;
+}
+
+.lanes i {
+  position: relative;
+  background: #b3402a;
+  border-bottom: 3px solid #f3f6ff;
+  transform: translateX(-101%);
+}
+
+.lanes i::after {
+  content: attr(data-lane);
+  position: absolute;
+  right: 4vw;
+  top: 50%;
+  translate: 0 -50%;
+  font: 850 min(11vh, 14vw) / 1 var(--font-display);
+  color: #f3f6ff;
+}
+
+.lanes.is-in i {
+  animation: lane-in 330ms cubic-bezier(0.5, 0, 0.1, 1) both;
+}
+
+.lanes.is-out i {
+  animation: lane-out 380ms cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+
+.lanes i:nth-child(1) { animation-delay: 60ms; }
+.lanes i:nth-child(2) { animation-delay: 15ms; }
+.lanes i:nth-child(3) { animation-delay: 95ms; }
+.lanes i:nth-child(4) { animation-delay: 0ms; }
+.lanes i:nth-child(5) { animation-delay: 75ms; }
+.lanes i:nth-child(6) { animation-delay: 35ms; }
+
+@keyframes lane-in {
+  from { transform: translateX(-101%); }
+  to { transform: none; }
+}
+
+@keyframes lane-out {
+  from { transform: none; }
+  to { transform: translateX(101%); }
+}
+
+/* ---------- court drawings ---------- */
+.court-line {
+  fill: none;
+  stroke: #f3f6ff;
+  stroke-width: 1.4;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1100ms cubic-bezier(0.6, 0, 0.2, 1) forwards;
+}
+
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+.banner-court {
+  position: absolute;
+  right: -6%;
+  top: 50%;
+  width: min(760px, 62%);
+  transform: translateY(-44%) perspective(900px) rotateX(52deg) rotateZ(-24deg);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .banner-court {
+    width: 125%;
+    right: -55%;
+    opacity: 0.22;
+  }
+}
+
+.stage {
+  transition: background-color 600ms ease;
+}
+
+.stage svg {
+  filter: drop-shadow(0 24px 30px rgb(0 0 0 / 0.35));
+}
+
+/* ---------- section race ---------- */
+.track {
+  background: #b3402a;
+  color: #fff;
+}
+
+.track-lane {
+  position: relative;
+  height: 4.25rem;
+  border-bottom: 2px solid rgb(243 246 255 / 0.85);
+}
+
+.track-runner {
+  position: absolute;
+  bottom: 0.1rem;
+  left: 0;
+  transition: left 2.6s cubic-bezier(0.25, 0.6, 0.2, 1);
+}
+
+.runner line,
+.runner path {
+  stroke: currentColor;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.runner .limb {
+  transform-box: view-box;
+  animation: stride 420ms ease-in-out infinite alternate;
+}
+
+.runner .leg { transform-origin: 28px 36px; }
+.runner .arm { transform-origin: 32px 19px; }
+.runner .back { animation-direction: alternate-reverse; opacity: 0.65; }
+.track.is-done .runner .limb { animation-iteration-count: 7; }
+
+@keyframes stride {
+  from { transform: rotate(-42deg); }
+  to { transform: rotate(38deg); }
+}
+
+/* ---------- trophy cabinet ---------- */
+.cabinet {
+  background: #060f2e;
+}
+
+.trophy-slot {
+  position: relative;
+  border-bottom: 10px solid #1c2c66;
+  box-shadow: 0 12px 18px -8px rgb(0 0 0 / 0.7);
+}
+
+.trophy-slot::before {
+  content: "";
+  position: absolute;
+  inset: 0 8% 0;
+  background: linear-gradient(rgb(255 236 190 / 0.34), transparent 92%);
+  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+  opacity: 0.35;
+  transition: opacity 250ms ease;
+}
+
+.trophy-slot:hover::before,
+.trophy-slot:focus-visible::before {
+  opacity: 1;
+}
+
+.trophy-slot svg {
+  transition: transform 350ms cubic-bezier(0.3, 1.6, 0.5, 1);
+  transform-origin: 50% 100%;
+}
+
+.trophy-slot:hover svg,
+.trophy-slot:focus-visible svg {
+  transform: translateY(-6px) scale(1.07) rotate(-2deg);
+}
+
+dialog.winner {
+  margin: auto;
+  border: 0;
+  padding: 0;
+  width: min(44rem, calc(100vw - 2rem));
+  max-height: calc(100svh - 2rem);
+  border-radius: 6px;
+}
+
+dialog.winner::backdrop {
+  background: rgb(3 8 26 / 0.8);
+}
+
+dialog.winner[open] {
+  animation: lift 380ms cubic-bezier(0.2, 1.2, 0.4, 1);
+}
+
+@keyframes lift {
+  from { transform: translateY(60px) scale(0.92); opacity: 0; }
+}
+
+/* ---------- player cards ---------- */
+.player {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px 6px 28px 6px;
+  background: #0a2472;
+  color: #fff;
+  transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 220ms ease-out;
+}
+
+.player::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--mx) var(--my), rgb(255 233 170 / 0.55), rgb(120 190 255 / 0.18) 32%, transparent 58%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 250ms ease;
+  pointer-events: none;
+}
+
+.player:hover::after {
+  opacity: 1;
+}
+
+/* ---------- sport ticker ---------- */
+.ticker {
+  overflow: hidden;
+  background: var(--color-gold);
+  color: #071a52;
+}
+
+.ticker > div {
+  display: flex;
+  width: max-content;
+  animation: ticker 38s linear infinite;
+}
+
+.ticker:hover > div,
+.ticker:focus-within > div {
+  animation-play-state: paused;
+}
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 120;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .court-line {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .ticker > div,
+  .runner .limb,
+  .flap.is-turning,
+  dialog.winner[open] {
+    animation: none;
+  }
+
+  .ticker > div {
+    width: auto;
+    flex-wrap: wrap;
+  }
+
+  .ticker ul {
+    flex-wrap: wrap;
+  }
+
+  .ticker [aria-hidden="true"] {
+    display: none;
+  }
+
+  .track-runner,
+  .player,
+  .trophy-slot svg {
+    transition: none;
+  }
+}

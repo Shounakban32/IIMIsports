@@ -62,7 +62,7 @@ export default function EventCard({ event }) {
           <span
             className={`inline-block h-5 w-1.5 rounded-full ${t.bar}`}
           />
-          <h3 className="font-display text-lg font-extrabold uppercase tracking-tight text-ink dark:text-white">
+          <h3 className="font-display text-lg font-extrabold text-ink dark:text-white">
             {event.name}
           </h3>
         </div>

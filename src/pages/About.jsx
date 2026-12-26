@@ -38,7 +38,7 @@ export default function About() {
 
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <Reveal as="section" className="surface p-6 sm:p-8">
-          <SectionTitle title={aboutSports.title} accent="brand" />
+          <SectionTitle title={aboutSports.title} />
 
           <div className="space-y-4 text-sm leading-relaxed text-gray-600 dark:text-slate-300">
             {aboutSports.paragraphs.map((paragraph) => (
@@ -56,7 +56,7 @@ export default function About() {
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-magenta dark:text-pink">
               Mission
             </p>
-            <h2 className="mt-4 font-display text-3xl font-extrabold uppercase tracking-tight text-ink dark:text-white">
+            <h2 className="mt-4 font-display text-3xl font-extrabold text-ink dark:text-white">
               {mission.title}
             </h2>
             <div className="mt-4 space-y-4 text-sm leading-relaxed text-gray-600 dark:text-slate-300">
@@ -70,7 +70,7 @@ export default function About() {
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand-600 dark:text-gold">
               Institute Identity
             </p>
-            <h2 className="mt-4 font-display text-3xl font-extrabold uppercase tracking-tight text-ink dark:text-white">
+            <h2 className="mt-4 font-display text-3xl font-extrabold text-ink dark:text-white">
               {institute.motto}
             </h2>
             <p className="mt-2 text-sm font-semibold text-gold">
@@ -83,7 +83,7 @@ export default function About() {
         </Reveal>
 
         <Reveal as="section" className="mt-12 surface p-6 sm:p-8">
-          <SectionTitle title="Campus Infrastructure Story" accent="teal" />
+          <SectionTitle title="Campus Infrastructure Story" />
 
           <p className="max-w-3xl text-sm leading-relaxed text-gray-600 dark:text-slate-300">
             IIM Indore publicly highlights its sports complex and related campus
@@ -104,7 +104,7 @@ export default function About() {
         </Reveal>
 
         <Reveal as="section" className="mt-12 rounded-2xl bg-brand-gradient p-8 text-white sm:p-10">
-          <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight">
+          <h2 className="font-display text-3xl font-extrabold">
             Explore the committee behind the culture
           </h2>
           <p className="mt-4 max-w-3xl text-sm leading-relaxed text-white/75">

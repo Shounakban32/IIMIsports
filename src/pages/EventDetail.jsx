@@ -53,7 +53,7 @@ export default function EventDetail() {
               <p className="text-xs font-bold uppercase tracking-[0.22em] opacity-75">
                 {fact.label}
               </p>
-              <p className="mt-3 font-display text-2xl font-extrabold uppercase tracking-tight">
+              <p className="mt-3 font-display text-2xl font-extrabold">
                 {fact.value}
               </p>
             </div>
@@ -61,7 +61,7 @@ export default function EventDetail() {
         </Reveal>
 
         <Reveal as="section" className="mt-12 surface p-6 sm:p-8">
-          <SectionTitle title="Overview" accent="brand" />
+          <SectionTitle title="Overview" />
           <div className="space-y-4 text-sm leading-relaxed text-gray-600 dark:text-slate-300">
             {event.overview.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
@@ -78,7 +78,7 @@ export default function EventDetail() {
                 delay={index * 80}
                 className="surface p-6 sm:p-8"
               >
-                <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight text-ink dark:text-white">
+                <h2 className="font-display text-2xl font-extrabold text-ink dark:text-white">
                   {section.title}
                 </h2>
                 <div className="mt-4 space-y-4 text-sm leading-relaxed text-gray-600 dark:text-slate-300">
@@ -93,7 +93,7 @@ export default function EventDetail() {
 
         {!!event.sports.length && (
           <Reveal as="section" className="mt-12 surface p-6 sm:p-8">
-            <SectionTitle title="Featured Sports" accent="teal" />
+            <SectionTitle title="Featured Sports" />
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
               {event.sports.map((sport) => (
                 <div
@@ -109,7 +109,7 @@ export default function EventDetail() {
 
         {!!event.rules.length && (
           <Reveal as="section" className="mt-12">
-            <SectionTitle title="Expandable Rules" accent="magenta" />
+            <SectionTitle title="Expandable Rules" />
             <Accordion items={event.rules} />
           </Reveal>
         )}
@@ -119,7 +119,7 @@ export default function EventDetail() {
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold">
               Trophy Section
             </p>
-            <h2 className="mt-4 font-display text-3xl font-extrabold uppercase tracking-tight">
+            <h2 className="mt-4 font-display text-3xl font-extrabold">
               {event.trophy.title}
             </h2>
             <p className="mt-4 max-w-3xl text-sm leading-relaxed text-white/75">
@@ -130,7 +130,7 @@ export default function EventDetail() {
 
         {!!event.gallery.length && (
           <Reveal as="section" className="mt-12">
-            <SectionTitle title="Event Gallery" accent="gold" />
+            <SectionTitle title="Event Gallery" />
             <LightboxGallery items={event.gallery} />
           </Reveal>
         )}

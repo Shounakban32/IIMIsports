@@ -62,5 +62,44 @@
       "sport": "Snooker",
       "winner": "Renegades"
     }
-  ]
+  ],
+  "clubs": [
+    {
+      "name": "Renegades",
+      "about": "",
+      "players": [],
+      "retired": []
+    },
+    {
+      "name": "Ninja",
+      "about": "",
+      "players": [],
+      "retired": []
+    },
+    {
+      "name": "Matadors",
+      "about": "",
+      "players": [],
+      "retired": []
+    },
+    {
+      "name": "Galacticos",
+      "about": "",
+      "players": [],
+      "retired": []
+    },
+    {
+      "name": "Titans",
+      "about": "",
+      "players": [],
+      "retired": []
+    },
+    {
+      "name": "Mariners",
+      "about": "",
+      "players": [],
+      "retired": []
+    }
+  ],
+  "history": []
 }

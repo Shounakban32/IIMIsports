@@ -2,10 +2,16 @@ import { Link } from "react-router-dom";
 import { navLinks, standings, calendarItems } from "../data";
 import Crest from "./Crest";
 import Icon from "./Icon";
+import SecretaryContact from "./SecretaryContact";
+import SocialLinks from "./SocialLinks";
 
 // Map each nav label to an SVG icon (no emoji as structural icons).
 const navIcon = {
   Home: "home",
+  Sports: "ball",
+  Sponsors: "handshake",
+  Committee: "clipboard",
+  Contact: "mail",
   About: "users",
   Events: "trophy",
   Media: "camera",
@@ -16,7 +22,7 @@ const navIcon = {
 function Panel({ title, children }) {
   return (
     <div className="surface p-4">
-      <h3 className="mb-3 text-xs font-bold uppercase tracking-wide text-magenta dark:text-pink">
+      <h3 className="mb-3 text-lg font-extrabold text-ink dark:text-white">
         {title}
       </h3>
       {children}
@@ -32,7 +38,12 @@ export default function Sidebar() {
         {/* Quick navigation */}
         <Panel title="Explore">
           <ul className="space-y-1">
-            {navLinks.map((l) => (
+            {[
+              ...navLinks,
+              { label: "Committee", to: "/committee" },
+              { label: "Sponsors", to: "/sponsors" },
+              { label: "Contact", to: "/contact" },
+            ].map((l) => (
               <li key={l.to}>
                 <Link
                   to={l.to}
@@ -100,6 +111,12 @@ export default function Sidebar() {
           </ul>
         </Panel>
 
+        <Panel title="Get in touch">
+          <SocialLinks />
+          <div className="mt-3 text-sm text-gray-600 dark:text-slate-300">
+            <SecretaryContact />
+          </div>
+        </Panel>
       </div>
     </aside>
   );

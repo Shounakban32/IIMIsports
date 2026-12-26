@@ -62,24 +62,71 @@
   },
   "footerLinks": [
     {
+      "label": "Sports",
+      "href": "/sports"
+    },
+    {
       "label": "Events",
       "href": "/events"
     },
     {
-      "label": "Facilities",
-      "href": "/facilities"
+      "label": "Other events",
+      "href": "/other-events"
+    },
+    {
+      "label": "Leagues",
+      "href": "/leagues"
     },
     {
       "label": "Achievements",
       "href": "/achievements"
     },
     {
+      "label": "Facilities",
+      "href": "/facilities"
+    },
+    {
       "label": "Gallery",
       "href": "/gallery"
     },
     {
+      "label": "Sponsors",
+      "href": "/sponsors"
+    },
+    {
+      "label": "Committee",
+      "href": "/committee"
+    },
+    {
       "label": "Contact",
       "href": "/contact"
+    }
+  ],
+  "secretary": {
+    "name": "",
+    "phone": "",
+    "email": ""
+  },
+  "socials": [
+    {
+      "platform": "instagram",
+      "label": "Instagram",
+      "url": "https://www.instagram.com/sportscom_iimi/"
+    },
+    {
+      "platform": "linkedin",
+      "label": "LinkedIn",
+      "url": ""
+    },
+    {
+      "platform": "youtube",
+      "label": "YouTube",
+      "url": ""
+    },
+    {
+      "platform": "whatsapp",
+      "label": "WhatsApp",
+      "url": ""
     }
   ]
 }

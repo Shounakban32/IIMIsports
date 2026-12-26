@@ -22,117 +22,183 @@
     {
       "name": "Ajaimithran",
       "role": "Sports Committee Member",
+      "batch": "current",
+      "team": "",
       "image": "/photos/committee/ajaimithran.jpg"
     },
     {
       "name": "Arshdeep",
       "role": "Sports Committee Member",
+      "batch": "current",
+      "team": "",
       "image": "/photos/committee/arshdeep.jpg"
     },
     {
       "name": "Dylan",
       "role": "Sports Committee Member",
+      "batch": "current",
+      "team": "",
       "image": "/photos/committee/dylan.jpg"
     },
     {
       "name": "Gourav",
       "role": "Sports Committee Member",
+      "batch": "current",
+      "team": "",
       "image": "/photos/committee/gourav.jpg"
     },
     {
       "name": "Harsh",
       "role": "Sports Committee Member",
+      "batch": "current",
+      "team": "",
       "image": "/photos/committee/harsh.jpg"
     },
     {
       "name": "Samved",
       "role": "Sports Committee Member",
+      "batch": "current",
+      "team": "",
       "image": "/photos/committee/samved.jpg"
     },
     {
       "name": "Sarthak",
       "role": "Sports Committee Member",
+      "batch": "current",
+      "team": "",
       "image": "/photos/committee/sarthak.jpg"
     },
     {
       "name": "Saumya",
       "role": "Sports Committee Member",
+      "batch": "current",
+      "team": "",
       "image": "/photos/committee/saumya.jpg"
     },
     {
       "name": "Tanishka",
       "role": "Sports Committee Member",
+      "batch": "current",
+      "team": "",
       "image": "/photos/committee/tanishka.jpg"
     },
     {
       "name": "Yashonandan",
       "role": "Sports Committee Member",
+      "batch": "current",
+      "team": "",
       "image": "/photos/committee/yashonandan.jpg"
     },
     {
       "name": "Aarna",
       "role": "Sports Committee Member",
+      "batch": "current",
+      "team": "",
       "image": "/photos/committee/aarna.jpg"
     },
     {
       "name": "Ganga",
       "role": "Sports Committee Member",
+      "batch": "current",
+      "team": "",
       "image": "/photos/committee/ganga.jpg"
     },
     {
       "name": "Garima",
       "role": "Sports Committee Member",
+      "batch": "current",
+      "team": "",
       "image": "/photos/committee/garima.jpg"
     },
     {
       "name": "Ishita",
       "role": "Sports Committee Member",
+      "batch": "current",
+      "team": "",
       "image": "/photos/committee/ishita.jpg"
     },
     {
       "name": "Jerry",
       "role": "Sports Committee Member",
+      "batch": "current",
+      "team": "",
       "image": "/photos/committee/jerry.jpg"
     },
     {
       "name": "Kshitij",
       "role": "Sports Committee Member",
+      "batch": "current",
+      "team": "",
       "image": "/photos/committee/kshitij.jpg"
     },
     {
       "name": "Rhythm",
       "role": "Sports Committee Member",
+      "batch": "current",
+      "team": "",
       "image": "/photos/committee/rhythm.jpg"
     },
     {
       "name": "Sarah",
       "role": "Sports Committee Member",
+      "batch": "current",
+      "team": "",
       "image": "/photos/committee/sarah.jpg"
     },
     {
       "name": "Shashank",
       "role": "Sports Committee Member",
+      "batch": "current",
+      "team": "",
       "image": "/photos/committee/shashank-1.jpg"
     },
     {
       "name": "Shashank",
       "role": "Sports Committee Member",
+      "batch": "current",
+      "team": "",
       "image": "/photos/committee/shashank-2.jpg"
     },
     {
       "name": "Sumit",
       "role": "Sports Committee Member",
+      "batch": "current",
+      "team": "",
       "image": "/photos/committee/sumit.jpg"
     },
     {
       "name": "Tanay",
       "role": "Sports Committee Member",
+      "batch": "current",
+      "team": "",
       "image": "/photos/committee/tanay.jpg"
     },
     {
       "name": "Vatans",
       "role": "Sports Committee Member",
+      "batch": "current",
+      "team": "",
       "image": "/photos/committee/vatans.jpg"
+    }
+  ],
+  "batches": [
+    {
+      "id": "current",
+      "label": "Current batch"
+    },
+    {
+      "id": "graduated",
+      "label": "Graduated batch"
+    }
+  ],
+  "teams": [
+    {
+      "id": "ST",
+      "label": "Senior Team (ST)"
+    },
+    {
+      "id": "JT",
+      "label": "Junior Team (JT)"
     }
   ]
 }

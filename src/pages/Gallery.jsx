@@ -29,7 +29,7 @@ export default function Gallery() {
 
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <Reveal as="section" className="surface p-5 sm:p-6">
-          <SectionTitle title="Filter the Gallery" accent="magenta" />
+          <SectionTitle title="Filter the Gallery" />
 
           <div className="grid gap-4 xl:grid-cols-[1.05fr_0.95fr]">
             <label className="flex items-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-3 shadow-sm dark:border-white/10 dark:bg-surface-2">

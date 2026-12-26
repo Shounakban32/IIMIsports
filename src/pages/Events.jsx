@@ -68,7 +68,7 @@ export default function Events() {
         </Reveal>
 
         <div className="mt-12">
-          <SectionTitle title="Event Directory" accent="teal" />
+          <SectionTitle title="Event Directory" />
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
             {filteredEvents.map((event, index) => (
@@ -80,7 +80,7 @@ export default function Events() {
 
           {!filteredEvents.length && (
             <div className="mt-8 rounded-2xl bg-white p-8 text-center shadow-sm ring-1 ring-gray-200 dark:bg-surface dark:ring-white/10">
-              <p className="font-display text-2xl font-extrabold uppercase tracking-tight text-ink dark:text-white">
+              <p className="font-display text-2xl font-extrabold text-ink dark:text-white">
                 No events match this view
               </p>
               <p className="mt-3 text-sm text-gray-600 dark:text-slate-300">

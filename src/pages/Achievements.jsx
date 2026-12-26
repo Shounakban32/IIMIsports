@@ -37,7 +37,7 @@ export default function Achievements() {
         </div>
 
         <div className="mt-14">
-          <SectionTitle title="Tournament Cards" accent="gold" />
+          <SectionTitle title="Tournament Cards" />
 
           <div className="grid gap-6 lg:grid-cols-2">
             {achievements.map((item, index) => (
@@ -52,7 +52,7 @@ export default function Achievements() {
                       <span className="rounded-full bg-brand/5 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-brand dark:bg-white/10 dark:text-gold">
                         {item.tag}
                       </span>
-                      <h2 className="mt-4 font-display text-2xl font-extrabold uppercase tracking-tight text-ink dark:text-white">
+                      <h2 className="mt-4 font-display text-2xl font-extrabold text-ink dark:text-white">
                         {item.name}
                       </h2>
                     </div>
@@ -106,7 +106,7 @@ export default function Achievements() {
         </div>
 
         <div className="mt-14">
-          <SectionTitle title="Achievement Milestones" accent="magenta" />
+          <SectionTitle title="Achievement Milestones" />
 
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {achievementMilestones.map((item, index) => (

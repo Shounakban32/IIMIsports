@@ -1,113 +1,56 @@
 import PageHeader from "../components/PageHeader";
-import Reveal from "../components/Reveal";
-import {
-  committeeMembers,
-  imageFallback,
-  imageOf,
-  institute,
-} from "../data";
-import Icon from "../components/Icon";
+import SecretaryContact from "../components/SecretaryContact";
+import SocialLinks from "../components/SocialLinks";
+import { institute } from "../data";
 
 export default function Contact() {
+  const heading = "text-xl font-extrabold text-ink dark:text-white";
   return (
     <>
-      <PageHeader
-        kicker="Contact"
-        title="Sports Committee"
-        subtitle="Contact the Sports Committee of Indian Institute of Management Indore and connect with the student team behind the campus sporting ecosystem."
-      />
+      <PageHeader title="Contact" subtitle="Write to the Sports Committee, follow the season, or find us on campus." />
 
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <Reveal as="section" className="grid gap-6 xl:grid-cols-[0.95fr_1.05fr]">
-          <div className="surface p-6 sm:p-8">
-            <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-ink dark:text-white">
-              {institute.fullCommitteeName}
-            </h2>
-            <p className="mt-2 text-sm font-semibold text-gold">
-              {institute.motto} • {institute.mottoMeaning}
-            </p>
-
-            <div className="mt-6 space-y-4 text-sm text-gray-600 dark:text-slate-300">
-              <a
-                href={`mailto:${institute.email}`}
-                className="flex items-center gap-3 transition hover:text-brand-600 dark:hover:text-gold"
-              >
-                <Icon name="mail" className="h-5 w-5 shrink-0" />
-                {institute.email}
-              </a>
-
-              <a
-                href={institute.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 transition hover:text-brand-600 dark:hover:text-gold"
-              >
-                <Icon name="instagram" className="h-5 w-5 shrink-0" />
-                {institute.instagramHandle}
-              </a>
-
-              <div className="flex items-start gap-3">
-                <Icon name="pin" className="mt-0.5 h-5 w-5 shrink-0" />
-                <div>
-                  {institute.addressLines.map((line) => (
-                    <p key={line}>{line}</p>
-                  ))}
-                </div>
-              </div>
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_1.300fr] lg:px-8">
+        <div className="space-y-9 text-gray-700 dark:text-slate-200">
+          <section>
+            <h2 className={heading}>Email</h2>
+            <a
+              href={`mailto:${institute.email}`}
+              className="mt-2 block break-words font-display text-2xl font-extrabold text-brand underline decoration-gold decoration-4 underline-offset-4 sm:text-3xl dark:text-white"
+            >
+              {institute.email}
+            </a>
+          </section>
+          <section>
+            <h2 className={heading}>Secretary</h2>
+            <div className="mt-2">
+              <SecretaryContact />
             </div>
-          </div>
-
-          <div className="overflow-hidden rounded-2xl shadow-sm ring-1 ring-gray-200 dark:ring-white/10">
-            <iframe
-              title="IIM Indore campus location"
-              src={institute.mapEmbedUrl}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="h-[340px] w-full sm:h-[440px]"
-              allowFullScreen
-            />
-          </div>
-        </Reveal>
-
-        <div className="mt-14">
-          <div className="mb-6">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand-600 dark:text-gold">
-              Committee Members
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-extrabold uppercase tracking-tight text-ink dark:text-white">
-              Meet SportsCom
-            </h2>
-          </div>
-
-          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-            {committeeMembers.map((member, index) => (
-              <Reveal
-                key={`${member.name}-${member.id}`}
-                delay={(index % 4) * 70}
-                className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-200 dark:bg-surface dark:ring-white/10"
-              >
-                <img
-                  src={imageOf(member, 320, 320)}
-                  onError={imageFallback(member, 320, 320)}
-                  alt={member.name}
-                  width={320}
-                  height={320}
-                  loading="lazy"
-                  className="aspect-square w-full object-cover"
-                />
-
-                <div className="p-5">
-                  <h3 className="font-display text-xl font-extrabold uppercase tracking-tight text-ink dark:text-white">
-                    {member.name}
-                  </h3>
-                  <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-slate-500">
-                    {member.role}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          </section>
+          <section>
+            <h2 className={heading}>Follow us</h2>
+            <SocialLinks className="mt-3" />
+          </section>
+          <section>
+            <h2 className={heading}>Address</h2>
+            <address className="mt-2 not-italic">
+              IIM Indore
+              {institute.addressLines.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </address>
+          </section>
         </div>
+
+        <iframe
+          title="Map of the IIM Indore campus"
+          src={institute.mapEmbedUrl}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          className="h-[380px] w-full rounded-md bg-gray-100 lg:h-full dark:bg-surface"
+          allowFullScreen
+        />
       </div>
     </>
   );

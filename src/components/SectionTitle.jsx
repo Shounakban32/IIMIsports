@@ -4,22 +4,12 @@ import Icon from "./Icon";
 // Reusable section heading with an optional "see more" link.
 export default function SectionTitle({
   title,
-  accent = "gold",
   to,
   linkText,
 }) {
-  const bar = {
-    gold: "bg-gold",
-    magenta: "bg-magenta",
-    brand: "bg-brand",
-    pink: "bg-pink",
-    teal: "bg-teal",
-  }[accent];
-
   return (
     <div className="mb-6 flex items-end justify-between gap-4">
-      <h2 className="flex items-center gap-3 text-2xl font-extrabold uppercase tracking-tight text-ink sm:text-3xl dark:text-white">
-        <span className={`inline-block h-7 w-1.5 rounded-full ${bar}`} />
+      <h2 className="flex items-center gap-3 text-3xl font-extrabold text-ink sm:text-4xl dark:text-white">
         {title}
       </h2>
 

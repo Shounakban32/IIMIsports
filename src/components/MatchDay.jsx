@@ -24,7 +24,7 @@ function CalendarCard({ item }) {
         </span>
       </div>
 
-      <h3 className="mt-4 font-display text-lg font-extrabold uppercase tracking-tight text-ink dark:text-white">
+      <h3 className="mt-4 font-display text-lg font-extrabold text-ink dark:text-white">
         {item.title}
       </h3>
 
@@ -38,7 +38,7 @@ function CalendarCard({ item }) {
 export default function MatchDay() {
   return (
     <section>
-      <SectionTitle title="Season Markers" accent="pink" />
+      <SectionTitle title="Season Markers" />
 
       <div className="scrollbar-thin snap-x-strip -mx-1 flex gap-3 overflow-x-auto px-1 pb-2">
         {calendarItems.map((item) => (

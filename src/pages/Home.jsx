@@ -4,7 +4,10 @@ import Carousel from "../components/Carousel";
 import MatchDay from "../components/MatchDay";
 import Sidebar from "../components/Sidebar";
 import NewsGrid from "../components/NewsGrid";
-import StandingsTable from "../components/StandingsTable";
+import SectionRace from "../components/SectionRace";
+import SponsorStrip from "../components/SponsorStrip";
+import SportTicker from "../components/SportTicker";
+import PlayerCard from "../components/PlayerCard";
 import EventCard from "../components/EventCard";
 import SectionTitle from "../components/SectionTitle";
 import Reveal from "../components/Reveal";
@@ -29,7 +32,7 @@ function AchievementCard({ item }) {
           <p className="text-xs font-bold uppercase tracking-wide text-magenta dark:text-pink">
             {item.tag}
           </p>
-          <h3 className="mt-2 font-display text-2xl font-extrabold uppercase tracking-tight text-ink dark:text-white">
+          <h3 className="mt-2 font-display text-2xl font-extrabold text-ink dark:text-white">
             {item.name}
           </h3>
         </div>
@@ -67,6 +70,7 @@ export default function Home() {
   return (
     <div className="bg-gray-50 dark:bg-night">
       <Hero />
+      <SportTicker />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex gap-8">
@@ -83,10 +87,7 @@ export default function Home() {
 
             <Reveal as="section" className="grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
               <div className="surface p-6 sm:p-8">
-                <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand-600 dark:text-gold">
-                  {aboutSports.title}
-                </p>
-                <h2 className="mt-4 font-display text-3xl font-extrabold uppercase tracking-tight text-ink sm:text-4xl dark:text-white">
+                <h2 className="font-display text-3xl font-extrabold text-ink sm:text-4xl dark:text-white">
                   Building leaders beyond the classroom
                 </h2>
 
@@ -113,10 +114,7 @@ export default function Home() {
               </div>
 
               <div className="surface p-6 sm:p-8">
-                <p className="text-xs font-bold uppercase tracking-[0.22em] text-magenta dark:text-pink">
-                  {mission.title}
-                </p>
-                <h3 className="mt-4 font-display text-2xl font-extrabold uppercase tracking-tight text-ink sm:text-3xl dark:text-white">
+                <h3 className="font-display text-2xl font-extrabold text-ink sm:text-3xl dark:text-white">
                   {institute.motto}
                 </h3>
                 <p className="mt-2 text-sm font-semibold text-gold">
@@ -134,7 +132,7 @@ export default function Home() {
             <Reveal as="section">
               <SectionTitle
                 title={interIIM.title}
-                accent="gold"
+               
                 to="/achievements"
                 linkText="Season achievements"
               />
@@ -153,25 +151,25 @@ export default function Home() {
             </Reveal>
 
             <Reveal as="section">
-              <SectionTitle title="Latest Updates" accent="magenta" />
+              <SectionTitle title="Latest Updates" />
               <NewsGrid />
             </Reveal>
 
             <Reveal as="section">
               <SectionTitle
-                title="Section Wars Leaderboard"
-                accent="brand"
+                title="Section Wars"
+               
                 to="/section-wars"
                 linkText="Full leaderboard"
               />
-              <StandingsTable />
+              <SectionRace />
             </Reveal>
 
             <section>
               <Reveal>
                 <SectionTitle
                   title="Signature Events"
-                  accent="teal"
+                 
                   to="/events"
                   linkText="All events"
                 />
@@ -189,7 +187,7 @@ export default function Home() {
             <Reveal as="section">
               <SectionTitle
                 title="Campus Facilities"
-                accent="pink"
+               
                 to="/facilities"
                 linkText="Explore facilities"
               />
@@ -211,7 +209,7 @@ export default function Home() {
                     />
 
                     <div className="p-4">
-                      <h3 className="font-display text-lg font-extrabold uppercase tracking-tight text-ink dark:text-white">
+                      <h3 className="font-display text-lg font-extrabold text-ink dark:text-white">
                         {facility.name}
                       </h3>
                       <p className="mt-2 text-sm text-gray-600 dark:text-slate-300">
@@ -226,10 +224,7 @@ export default function Home() {
             <Reveal as="section" className="surface overflow-hidden p-6 sm:p-8">
               <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand-600 dark:text-gold">
-                    Sports Committee
-                  </p>
-                  <h2 className="mt-4 font-display text-3xl font-extrabold uppercase tracking-tight text-ink sm:text-4xl dark:text-white">
+                  <h2 className="font-display text-3xl font-extrabold text-ink sm:text-4xl dark:text-white">
                     Student leadership behind every season
                   </h2>
                   <p className="mt-4 text-sm leading-relaxed text-gray-600 dark:text-slate-300">
@@ -254,35 +249,18 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
                   {committeeMembers.slice(0, 6).map((member) => (
-                    <article
-                      key={member.id}
-                      className="overflow-hidden rounded-2xl bg-gray-50 ring-1 ring-gray-200 dark:bg-surface-2 dark:ring-white/10"
-                    >
-                      <img
-                        src={imageOf(member, 280, 260)}
-                        onError={imageFallback(member, 280, 260)}
-                        alt={member.name}
-                        width={280}
-                        height={260}
-                        loading="lazy"
-                        className="aspect-[4/4.2] w-full object-cover"
-                      />
-
-                      <div className="p-4">
-                        <h3 className="font-display text-lg font-extrabold uppercase tracking-tight text-ink dark:text-white">
-                          {member.name}
-                        </h3>
-                        <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-slate-500">
-                          {member.role}
-                        </p>
-                      </div>
-                    </article>
+                    <PlayerCard key={member.id} member={member} />
                   ))}
                 </div>
               </div>
             </Reveal>
+
+            <section>
+              <SectionTitle title="Sponsors" to="/sponsors" linkText="Sponsors page" />
+              <SponsorStrip />
+            </section>
 
             <Reveal
               as="section"
@@ -290,7 +268,7 @@ export default function Home() {
             >
               <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-gold/20 blur-3xl animate-float-slow" />
 
-              <h2 className="relative text-2xl font-extrabold uppercase sm:text-3xl">
+              <h2 className="relative text-2xl font-extrabold sm:text-3xl">
                 Represent the spirit of{" "}
                 <span className="text-gradient">Planet-I</span>
               </h2>

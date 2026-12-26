@@ -17,7 +17,7 @@ function DesktopNavItem({ item, hovered, setHovered, pathname }) {
       <div className="flex items-center">
         <NavLink
           to={item.to}
-          className={`relative rounded-md px-3 py-2 text-sm font-semibold uppercase tracking-wide transition after:absolute after:inset-x-3 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-gold after:transition-transform after:duration-300 ${
+          className={`relative whitespace-nowrap rounded-md px-2.5 py-2 text-[0.95rem] font-semibold transition after:absolute after:inset-x-2.5 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-gold after:transition-transform after:duration-300 ${
             active
               ? "text-white after:scale-x-100"
               : "text-white/75 hover:text-white after:scale-x-0 hover:after:scale-x-100"
@@ -85,7 +85,7 @@ export default function Header() {
             alt=""
           />
 
-          <span className="font-display text-base font-extrabold uppercase leading-none tracking-wide sm:text-xl">
+          <span className="font-display text-base font-extrabold leading-none sm:text-xl">
             IIM Indore <span className="text-gradient">Sports</span>
           </span>
         </NavLink>
@@ -153,7 +153,7 @@ export default function Header() {
 
       <nav
         className={`overflow-hidden border-white/10 bg-brand-700 transition-[max-height] duration-300 ease-out xl:hidden ${
-          open ? "max-h-[42rem] border-t" : "max-h-0"
+          open ? "max-h-[calc(100svh-5rem)] overflow-y-auto border-t" : "max-h-0"
         }`}
       >
         <div className="space-y-1 px-4 py-3">
@@ -168,7 +168,7 @@ export default function Header() {
                     to={item.to}
                     end={item.to === "/"}
                     onClick={() => setOpen(false)}
-                    className={`flex-1 rounded-xl px-3 py-3 text-base font-semibold uppercase tracking-wide transition ${
+                    className={`flex-1 rounded-xl px-3 py-3 text-base font-semibold transition ${
                       active
                         ? "bg-white/15 text-white"
                         : "text-white/90 hover:bg-white/10"

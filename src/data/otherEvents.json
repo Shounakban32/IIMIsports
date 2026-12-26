@@ -1,0 +1,32 @@
+{
+  "events": [
+    {
+      "name": "ARB",
+      "about": "",
+      "rulebook": ""
+    }
+  ],
+  "collabs": [
+    {
+      "name": "Pounce Quiz",
+      "partner": "",
+      "icon": "buzzer",
+      "logo": "",
+      "href": ""
+    },
+    {
+      "name": "Footsteps",
+      "partner": "AlumCom",
+      "icon": "steps",
+      "logo": "",
+      "href": ""
+    },
+    {
+      "name": "Ind vs Europe",
+      "partner": "StepCom",
+      "icon": "globe",
+      "logo": "",
+      "href": "/events/india-vs-europe"
+    }
+  ]
+}

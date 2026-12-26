@@ -23,7 +23,7 @@ export default function Facilities() {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <Reveal as="section" className="grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">
           <div className="surface p-6 sm:p-8">
-            <SectionTitle title="Facilities Overview" accent="teal" />
+            <SectionTitle title="Facilities Overview" />
 
             <div className="space-y-4 text-sm leading-relaxed text-gray-600 dark:text-slate-300">
               {facilityOverview.map((paragraph) => (
@@ -33,7 +33,7 @@ export default function Facilities() {
           </div>
 
           <div className="surface p-6 sm:p-8">
-            <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight text-ink dark:text-white">
+            <h2 className="font-display text-2xl font-extrabold text-ink dark:text-white">
               Campus Sports Story
             </h2>
 
@@ -51,7 +51,7 @@ export default function Facilities() {
         </Reveal>
 
         <div className="mt-14">
-          <SectionTitle title="Facility Cards" accent="brand" />
+          <SectionTitle title="Facility Cards" />
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {facilities.map((facility, index) => (
@@ -81,7 +81,7 @@ export default function Facilities() {
                     <span className="grid h-10 w-10 place-items-center rounded-2xl bg-brand text-sm font-bold text-white">
                       {facility.icon}
                     </span>
-                    <h3 className="font-display text-xl font-extrabold uppercase tracking-tight text-ink dark:text-white">
+                    <h3 className="font-display text-xl font-extrabold text-ink dark:text-white">
                       {facility.name}
                     </h3>
                   </div>
@@ -96,7 +96,7 @@ export default function Facilities() {
         </div>
 
         <div className="mt-16">
-          <SectionTitle title="Find Us" accent="gold" />
+          <SectionTitle title="Find Us" />
 
           <div className="overflow-hidden rounded-2xl shadow-sm ring-1 ring-gray-200 dark:ring-white/10">
             <iframe
