@@ -109,3 +109,4 @@ Put rulebook PDFs in `public/rulebooks/` and photos in `public/photos/`.
 
 The walkable campus on the home page reads the same files, so new champions show up there too.
 To move a ground, edit `GROUNDS` in `src/arena/campus.js`. To change how a match is played, edit `src/arena/plays.js`.
+Game names, instructions and medal scores are in `src/arena/rules.js`. How each game works is in `src/arena/games.js`.

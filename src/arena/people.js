@@ -9,7 +9,7 @@ const PARTS = {
   torso: { geometry: () => new THREE.CapsuleGeometry(0.19, 0.3, 4, 10).scale(1.12, 1, 0.78), each: 1, tint: "shirt" },
   hips: { geometry: () => new THREE.CapsuleGeometry(0.17, 0.08, 4, 10).scale(1.1, 1, 0.85), each: 1, tint: "shorts" },
   head: { geometry: () => new THREE.SphereGeometry(0.155, 16, 12).scale(0.94, 1.1, 1), each: 1, tint: "skin" },
-  hair: { geometry: () => new THREE.SphereGeometry(0.168, 16, 8, 0, Math.PI * 2, 0, 1.55).rotateX(-0.38), each: 1, tint: "hair" },
+  hair: { geometry: () => new THREE.SphereGeometry(0.168, 16, 8, 0, Math.PI * 2, 0, 1.55).scale(1, 1.12, 1.04).rotateX(-0.38), each: 1, tint: "hair" },
   upper: { geometry: () => new THREE.CapsuleGeometry(0.068, 0.2, 3, 8), each: 2, tint: "shirt" },
   fore: { geometry: () => new THREE.CapsuleGeometry(0.052, 0.22, 3, 8), each: 2, tint: "skin" },
   thigh: { geometry: () => new THREE.CapsuleGeometry(0.095, 0.27, 3, 8), each: 2, tint: "shorts" },
@@ -166,10 +166,21 @@ export class People {
     const person = {
       index, item, slot, x, z, yaw, y: 0, speed: 0,
       phase: index * 1.7, scale: scale || 0.98 + ((index * 7) % 5) * 0.018,
-      move: null, at: 0, swim: false, cheer: 0,
+      move: null, at: 0, swim: false, cheer: 0, tilt: 0,
     };
     this.list.push(person);
     return person;
+  }
+
+  // Hands someone a racket, bat or cue, or takes it away again.
+  equip(p, item) {
+    if (p.item === item) return;
+    if (p.item) this.items[p.item].setMatrixAt(p.slot, this.matrix.makeScale(0, 0, 0));
+    p.item = item || undefined;
+    if (!item) return;
+    p.slots ??= {};
+    p.slots[item] ??= this.items[item].userData.used++;
+    p.slot = p.slots[item];
   }
 
   // `at` runs from -1 (wind-up) through 0 (contact) to 1 (done).
@@ -220,7 +231,7 @@ export class People {
     const { root, hips, spine, sides } = bones;
     root.scale.setScalar(p.scale);
     root.position.set(p.x, p.y + pose.jump, p.z);
-    root.rotation.set(0, p.yaw, 0);
+    root.rotation.set(0, p.yaw, p.tilt || 0);
     hips.position.y = 0.92 - pose.crouch;
     hips.rotation.set(0, 0, 0);
     spine.rotation.set(pose.lean, pose.twist, 0);

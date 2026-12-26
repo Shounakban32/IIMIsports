@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { chessmen } from "./chessmen";
 import { courtFor } from "./courts";
 import { courtTexture } from "./textures";
 
@@ -310,6 +311,15 @@ export function buildCampus(scene) {
         n += 1;
       });
       group.add(reds);
+      special.reds = reds;
+      [-1.82, 0, 1.82].forEach((x) => {
+        [-0.87, 0.87].forEach((z) => {
+          const pocket = new THREE.Mesh(new THREE.CircleGeometry(0.115, 20), new THREE.MeshBasicMaterial({ color: "#050a14" }));
+          pocket.rotation.x = -Math.PI / 2;
+          pocket.position.set(x, 0.905, z);
+          group.add(pocket);
+        });
+      });
       colliders.push({ x: g.x, z: g.z, hw: 2.3, hd: 1.4 });
     }
     if (g.slug === "swimming") {
@@ -352,30 +362,7 @@ export function buildCampus(scene) {
       }
     }
     if (g.slug === "chess") {
-      const profile = (points) => new THREE.LatheGeometry(points.map(([x, y]) => new THREE.Vector2(x, y)), 18);
-      const tall = profile([[0, 0], [0.27, 0], [0.27, 0.1], [0.13, 0.28], [0.1, 0.85], [0.2, 0.95], [0.12, 1.02], [0.17, 1.2], [0, 1.36]]);
-      const pawn = profile([[0, 0], [0.22, 0], [0.22, 0.08], [0.1, 0.22], [0.08, 0.5], [0.15, 0.6], [0.14, 0.74], [0, 0.82]]);
-      const unit = g.w / 300;
-      const pieces = [];
-      const back = new THREE.InstancedMesh(tall, new THREE.MeshLambertMaterial(), 16);
-      const front = new THREE.InstancedMesh(pawn, new THREE.MeshLambertMaterial(), 16);
-      const tone = new THREE.Color();
-      const heights = [0.72, 0.84, 0.95, 1.12, 1.25, 0.95, 0.84, 0.72];
-      for (let file = 0; file < 8; file += 1) {
-        [0, 1, 6, 7].forEach((rank) => {
-          const light = rank < 2;
-          const big = rank === 0 || rank === 7;
-          const inst = big ? back : front;
-          const id = file + (light ? 0 : 8);
-          inst.setColorAt(id, tone.set(light ? "#f3f6ff" : "#f5b301"));
-          pieces.push({ inst, id, file, rank, size: big ? heights[file] : 0.95 });
-        });
-      }
-      group.add(back, front);
-      special.chess = {
-        pieces,
-        at: (file, rank) => [(70 + 20 * (rank + 0.5) - 150) * unit, (20 + 20 * (7.5 - file) - 100) * unit],
-      };
+      special.chess = chessmen(group, g.w / 300);
     }
   });
 

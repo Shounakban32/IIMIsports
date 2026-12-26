@@ -1,5 +1,7 @@
 import * as THREE from "three";
 import { buildCampus, GROUNDS, LIMITS, route, START } from "./campus";
+import { startingMen } from "./chessmen";
+import { createGame, createMarkers } from "./games";
 import { People } from "./people";
 import { plays } from "./plays";
 import { ballTextures } from "./textures";
@@ -54,10 +56,10 @@ function prepare(ground, people, scene) {
     new THREE.MeshBasicMaterial({ color: "#02060f", transparent: true, opacity: 0.45, depthWrite: false }),
   );
   scene.add(ball, shade);
-  return { ground, actors, touches, length: clock, clock: Math.random() * clock, ball, shade, kind, r, last: -1 };
+  return { slug: ground.slug, ground, actors, touches, length: clock, clock: Math.random() * clock, ball, shade, kind, r, last: -1 };
 }
 
-export function createWorld(canvas, { still = false, onGround, onVisit, onEnter } = {}) {
+export function createWorld(canvas, { still = false, onGround, onVisit, onEnter, onHud, onMeter, onGameEnd } = {}) {
   const small = window.innerWidth < 768;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75));
@@ -114,6 +116,8 @@ export function createWorld(canvas, { still = false, onGround, onVisit, onEnter 
   flag.visible = false;
   scene.add(ring, flag);
 
+  const markers = createMarkers(scene);
+  let game = null;
   let mode = "tour";
   let yaw = 0;
   let near = null;
@@ -339,42 +343,28 @@ export function createWorld(canvas, { still = false, onGround, onVisit, onEnter 
     });
   }
 
-  const chess = { step: -1, clock: 1.5 };
+  const chess = { step: -1, clock: 1.5, men: startingMen(), from: null, mover: null };
   function playChess(dt, force) {
-    const { pieces, at } = special.chess;
     chess.clock -= dt;
     if (chess.clock <= 0 || force) {
       chess.clock = 2.3;
       chess.step = (chess.step + 1) % (OPENING.length + 2);
-      if (chess.step === 0) {
-        pieces.forEach((q) => {
-          q.now = [q.file, q.rank];
-          q.from = q.now;
-        });
-      }
-      pieces.forEach((q) => {
-        q.from = q.now;
-      });
+      if (chess.step === 0) chess.men = startingMen();
       const mv = OPENING[chess.step - 1];
-      if (mv) {
-        const q = pieces.find((o) => o.now[0] === mv[0] && o.now[1] === mv[1]);
-        if (q) q.now = [mv[2], mv[3]];
-      }
+      chess.mover = mv ? chess.men.find((q) => q.file === mv[0] && q.rank === mv[1]) : null;
+      chess.move = mv;
     }
     const t = clamp((2.3 - chess.clock) / 0.7, 0, 1);
     const e = t * t * (3 - 2 * t);
-    pieces.forEach((q) => {
-      const [x0, z0] = at(...q.from);
-      const [x1, z1] = at(...q.now);
-      const hop = q.from === q.now ? 0 : Math.sin(e * Math.PI) * 1.1;
-      matrix.makeScale(1.25, q.size * 1.25, 1.25).setPosition(x0 + (x1 - x0) * e, 0.05 + hop, z0 + (z1 - z0) * e);
-      q.inst.setMatrixAt(q.id, matrix);
-    });
-    pieces[0].inst.instanceMatrix.needsUpdate = true;
-    pieces[1].inst.instanceMatrix.needsUpdate = true;
-    const mover = chess.step > 0 && chess.step <= OPENING.length ? (chess.step - 1) % 2 : -1;
+    if (chess.mover) {
+      const [f0, r0, f1, r1] = chess.move;
+      chess.mover.file = f0 + (f1 - f0) * e;
+      chess.mover.rank = r0 + (r1 - r0) * e;
+      chess.mover.lift = Math.sin(e * Math.PI) * 1.1;
+    }
+    special.chess.set(chess.men);
     thinkers.forEach((p, i) => {
-      p.move = mover === i && t < 1 ? "point" : null;
+      p.move = chess.mover && t < 1 && (chess.step - 1) % 2 === i ? "point" : null;
       p.at = t * 2 - 1;
     });
   }
@@ -421,7 +411,13 @@ export function createWorld(canvas, { still = false, onGround, onVisit, onEnter 
 
   function film(dt, time) {
     const tall = camera.aspect < 0.95;
-    if (mode === "tour") {
+    if (game) {
+      const { eye: from, look: to } = game.camera();
+      wantLook.set(...to);
+      wantEye.set(...from);
+      // A tall screen needs more distance to fit the same width.
+      if (tall) wantEye.sub(wantLook).multiplyScalar(1.45).add(wantLook);
+    } else if (mode === "tour") {
       const a = still ? 0.25 : Math.sin(time * 0.07) * 0.55 + 0.2;
       const r = tall ? 66 : 52;
       wantEye.set(Math.sin(a) * r, tall ? 34 : 24, Math.cos(a) * r - 4);
@@ -450,7 +446,7 @@ export function createWorld(canvas, { still = false, onGround, onVisit, onEnter 
       look.copy(wantLook);
       fresh = false;
     }
-    blend += ((mode === "tour" ? 1.4 : near ? 2.6 : 4.2) - blend) * Math.min(1, dt * 1.5);
+    blend += ((game ? 4.5 : mode === "tour" ? 1.4 : near ? 2.6 : 4.2) - blend) * Math.min(1, dt * 1.5);
     const k = 1 - Math.exp(-dt * blend);
     eye.lerp(wantEye, k);
     look.lerp(wantLook, k);
@@ -459,30 +455,33 @@ export function createWorld(canvas, { still = false, onGround, onVisit, onEnter 
     // Boards and lamps step aside before they can block the view.
     const ahead = (x, z) => Math.hypot(eye.x - x, eye.z - z);
     plates.forEach(({ sprite, x, z }) => {
-      const blocks = near && mode === "walk" && z > near.z;
+      const blocks = game || (near && mode === "walk" && z > near.z);
       sprite.material.opacity = blocks ? 0 : clamp((ahead(x, z) - 10) / 4, 0, 1);
       sprite.visible = sprite.material.opacity > 0.02;
     });
     lamps.forEach(({ lamp, x, z }) => {
-      lamp.visible = ahead(x, z) > (mode === "walk" ? 9 : 6) && !(near && mode === "walk" && z > near.z + 1);
+      lamp.visible = ahead(x, z) > (mode === "walk" ? 9 : 6) && !(near && mode === "walk" && z > near.z + 1) && !(game && ahead(x, z) < 16);
     });
   }
 
   function step(dt, time) {
-    if (mode === "walk") {
+    if (game) game.update(dt);
+    else if (mode === "walk") {
       walk(dt);
       locate();
     }
     ring.position.set(hero.x, hero.swim ? 0.3 : 0.06, hero.z);
-    ring.visible = mode === "walk";
+    ring.visible = mode === "walk" && !game;
     ring.scale.setScalar(1 + Math.sin(time * 4) * 0.06);
     Object.keys(cheers).forEach((k) => {
       cheers[k] *= Math.exp(-dt * 0.75);
     });
-    matches.forEach((m) => playMatch(m, dt, time));
-    playChess(dt);
+    matches.forEach((m) => {
+      if (m.slug !== game?.slug) playMatch(m, dt, time);
+    });
+    if (game?.slug !== "chess") playChess(dt);
     special.water.value = time;
-    swimmers.forEach(({ p, pace, offset }) => {
+    if (game?.slug !== "swimming") swimmers.forEach(({ p, pace, offset }) => {
       const run = pool.x1 - pool.x0 - 2;
       const s = ((time * pace + offset) % (run * 2)) / run;
       p.x = pool.x0 + 1 + (s < 1 ? s : 2 - s) * run;
@@ -573,6 +572,9 @@ export function createWorld(canvas, { still = false, onGround, onVisit, onEnter 
     get mode() {
       return mode;
     },
+    get ground() {
+      return near?.slug || null;
+    },
     enter() {
       if (mode === "walk") return;
       mode = "walk";
@@ -581,6 +583,7 @@ export function createWorld(canvas, { still = false, onGround, onVisit, onEnter 
       sync();
     },
     leave() {
+      controller.quit();
       mode = "tour";
       path = [];
       near = null;
@@ -600,9 +603,10 @@ export function createWorld(canvas, { still = false, onGround, onVisit, onEnter 
       keys.x = x;
       keys.z = z;
       keys.sprint = sprint;
+      game?.steer(x, z);
     },
     jump() {
-      if (hero.swim || hero.y > 0) return;
+      if (game || hero.swim || hero.y > 0) return;
       air = 6.6;
       hero.y = 0.01;
       hero.cheer = 1.2;
@@ -613,6 +617,7 @@ export function createWorld(canvas, { still = false, onGround, onVisit, onEnter 
     },
     // Screen point, in -1..1 on both axes.
     walkTo(x, y) {
+      if (game) return;
       caster.setFromCamera(new THREE.Vector2(x, y), camera);
       if (!caster.ray.intersectPlane(flat, hit)) return;
       hurry = 1.25;
@@ -621,6 +626,7 @@ export function createWorld(canvas, { still = false, onGround, onVisit, onEnter 
     goTo(slug) {
       const ground = GROUNDS.find((g) => g.slug === slug);
       if (!ground) return;
+      controller.quit();
       controller.enter();
       path = route(hero, ground);
       let total = 0;
@@ -632,6 +638,58 @@ export function createWorld(canvas, { still = false, onGround, onVisit, onEnter 
         [hero.x, hero.z],
       );
       hurry = clamp(total / 4 / WALK, 1.2, 3.4);
+    },
+    // Starts the game at the ground the visitor is standing at.
+    play() {
+      if (!near) return;
+      controller.quit();
+      path = [];
+      flag.visible = false;
+      const { slug } = near;
+      yaw = 0;
+      hero.y = 0;
+      hero.swim = false;
+      game = createGame(slug, {
+        ground: near,
+        hero,
+        match: matches.find((m) => m.slug === slug),
+        markers,
+        special,
+        swimmers,
+        hud: (patch) => onHud?.(patch),
+        meter: (value) => onMeter?.(value),
+        cheer: (amount) => {
+          cheer(slug, amount);
+          hero.cheer = 0;
+        },
+        end: (score) => {
+          controller.quit();
+          hero.cheer = 1.4;
+          cheer(slug, 1.3);
+          onGameEnd?.(slug, score);
+        },
+      });
+      people.equip(hero, game.item);
+      blend = 5;
+      game.start();
+    },
+    quit() {
+      if (!game) return;
+      const { slug } = game;
+      game.dispose();
+      game = null;
+      people.equip(hero, null);
+      if (slug === "chess") playChess(0, true);
+      const g = GROUNDS.find((o) => o.slug === slug);
+      [hero.x, hero.z] = g.stand;
+      hero.yaw = Math.PI;
+      blend = 2;
+    },
+    press() {
+      game?.press();
+    },
+    choose(i) {
+      game?.choose(i);
     },
     setPaused(value) {
       paused = value;
